@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Inicio – Gestor de Activos{% endblock %}
+{% block content %}
+<h1>Bienvenido al Gestor de Activos</h1>
+<p class="lead">Sistema de administración de usuarios e inventario.</p>
+{% if not session.user %}
+  <a href="{{ url_for('login') }}" class="btn btn-primary">Iniciar sesión</a>
+{% else %}
+  <a href="{{ url_for('listar_usuarios') }}" class="btn btn-outline-primary">Ver usuarios</a>
+{% endif %}
+{% endblock %}

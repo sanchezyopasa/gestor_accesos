@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Usuarios – Gestor de Activos{% endblock %}
+{% block content %}
+<h1>Lista de usuarios</h1>
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th><th>Nombre</th><th>Correo</th><th>Cargo</th>
+        <th>Inventario</th><th>Aplicativos</th>
+        {% if session.user.rol == "admin" %}<th>Acciones</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in usuarios %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.nombre }}</td>
+        <td>{{ u.correo }}</td>
+        <td>{{ u.cargo }}</td>
+        <td><span class="badge bg-secondary">{{ u.inventario|length }} activos</span></td>
+        <td><span class="badge bg-info">{{ u.aplicativos|length }} apps</span></td>
+        {% if session.user.rol == "admin" %}
+          <td>
+            <form action="{{ url_for('eliminar_usuario', uid=u.id) }}" method="post" class="d-inline"
+                  onsubmit="return confirm('¿Eliminar usuario y sus dependencias?');">
+              <button class="btn btn-sm btn-danger">Borrar</button>
+            </form>
+          </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<a href="{{ url_for('index') }}" class="btn btn-secondary">Volver</a>
+{% endblock %}
